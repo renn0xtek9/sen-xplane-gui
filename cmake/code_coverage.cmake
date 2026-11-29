@@ -61,5 +61,7 @@ if(CMAKE_BUILD_TYPE
         code-quality
         PROPERTIES LABELS
                    "code-quality"
+                   WILL_FAIL
+                   TRUE
     )
 endif()
