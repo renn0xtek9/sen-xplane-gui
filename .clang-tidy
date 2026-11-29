@@ -81,6 +81,9 @@ CheckOptions:
 
   - key: readability-function-size.ParameterThreshold
     value: '6'
+  
+  - key: readability-function-size.IgnoreMacros
+    value: 'true'
 
   # Avoid implicit boolean conversions.
   - key: readability-implicit-bool-conversion.AllowPointerConditions

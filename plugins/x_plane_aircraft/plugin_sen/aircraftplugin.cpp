@@ -6,8 +6,8 @@
 #include <QtCore/qnamespace.h>
 #include <QtLogging>
 
+#include <algorithm>
 #include <memory>
-#include <utility>
 
 #include <sen/kernel/component.h>
 
@@ -45,7 +45,9 @@ QList<hmi::PluginView> AircraftPlugin::views() const {
 }
 
 QObject* AircraftPlugin::instantiateView(const QString viewId, hmi::PluginManagerInterface& pluginManager) {
-  std::ignore = viewId;
+  if (!std::ranges::any_of(views(), [&viewId](const auto& viewIt) { return viewIt.id == viewId; })) {
+    return nullptr;
+  }
   createSenComponentIfUnitialized();
   auto* parent = dynamic_cast<QObject*>(&pluginManager);
   aircraft_frontend_ = new AircraftFrontend(parent, &pluginManager);

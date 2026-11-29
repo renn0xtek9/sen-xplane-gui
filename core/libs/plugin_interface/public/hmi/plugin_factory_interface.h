@@ -12,7 +12,7 @@ class PluginFactory {
 public:
   virtual ~PluginFactory() = default;
   virtual std::shared_ptr<Plugin> createPlugin(QObject* instance) const = 0;
-  virtual QString pluginType() const = 0;
+  [[nodiscard]] virtual QString pluginType() const = 0;
 };
 } // namespace hmi
 #define PLUGIN_FACTORY_IID "org.senxplane.hmi.PluginFactory/1.0"

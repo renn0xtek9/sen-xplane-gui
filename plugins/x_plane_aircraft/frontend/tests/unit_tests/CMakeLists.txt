@@ -14,6 +14,6 @@ target_link_libraries(
     aircraft_frontend_test
     PUBLIC x_plane_plugin_ui
     PRIVATE Qt::Test
-            x_plane_plugin_ui
             hmi::plugin_interface
+            hmi::plugin_test_utils
 )

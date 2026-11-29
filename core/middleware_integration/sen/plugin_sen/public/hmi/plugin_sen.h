@@ -9,7 +9,7 @@ namespace hmi {
 
 class PluginSen : public Plugin {
 public:
-  virtual ~PluginSen() = default;
+  ~PluginSen() override = default;
 
   [[nodiscard]] virtual std::shared_ptr<sen::kernel::Component> getSenComponent() = 0;
 };

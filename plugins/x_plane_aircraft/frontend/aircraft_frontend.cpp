@@ -40,7 +40,7 @@ void AircraftFrontend::setAltitude(const double& altitude, const QTime timeStamp
   altitudes_.append(qMakePair(timeStamp, altitude));
 
   while (!altitudes_.isEmpty()) {
-    int ageOfFirst = altitudes_.first().first.msecsTo(timeStamp);
+    const int ageOfFirst = altitudes_.first().first.msecsTo(timeStamp);
     if (ageOfFirst >= 5000) {
       altitudes_.removeFirst();
     } else {

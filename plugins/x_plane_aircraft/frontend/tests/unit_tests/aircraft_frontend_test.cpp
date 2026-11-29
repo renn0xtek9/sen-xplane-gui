@@ -5,8 +5,12 @@
 #include <QTime>
 #include <QVariantList>
 #include <QVariantMap>
+#include <QtCore/qobjectdefs.h>
+#include <QtCore/qtmetamacros.h>
+#include <QtTest/qtestcase.h>
 
-#include "dummy_plugin_manger.h"
+#include <hmi/plugin_test_dummies.h>
+
 #include <x_plane_aircraft_hmi/aircraft_frontend.h>
 
 class AircraftFrontendTest : public QObject {
@@ -21,9 +25,7 @@ public:
 private slots:
 
   // NOLINTNEXTLINE(readability-convert-member-functions-to-static)
-  void initTestCase() {
-    qDebug("Called before everything else.");
-  }
+  void initTestCase() {}
 
   // NOLINTNEXTLINE(readability-convert-member-functions-to-static)
   void initializationTest() const {
@@ -34,7 +36,7 @@ private slots:
 
   // NOLINTNEXTLINE(readability-convert-member-functions-to-static)
   void increaseAltitudeTest() {
-    QSignalSpy increaseAltitudeSpy(&unit, SIGNAL(increaseAltitudeRequested()));
+    const QSignalSpy increaseAltitudeSpy(&unit, SIGNAL(increaseAltitudeRequested()));
     unit.increaseAltitude();
     QCOMPARE(increaseAltitudeSpy.count(), 1);
   }
@@ -51,9 +53,9 @@ private slots:
     unitWithoutManager.openGraphView();
   }
 
-  // NOLINTNEXTLINE(readability-convert-member-functions-to-static)
+  // NOLINTNEXTLINE(readability-convert-member-functions-to-static,readability-function-size)
   void setSpeedTest() {
-    QSignalSpy telemetrySpy(&unit, SIGNAL(telemetryChanged()));
+    const QSignalSpy telemetrySpy(&unit, SIGNAL(telemetryChanged()));
 
     // When setting an speed
     unit.setSpeed(123.4);
@@ -70,7 +72,7 @@ private slots:
     QCOMPARE(unit.speed(), -123.4);
   }
 
-  // NOLINTNEXTLINE(readability-convert-member-functions-to-static)
+  // NOLINTNEXTLINE(readability-convert-member-functions-to-static,readability-function-size,readability-function-cognitive-complexity)
   void setAltitudeTest() {
     const QTime now = QTime::currentTime();
     const auto oneSecondLater = now.addSecs(1);
@@ -84,8 +86,8 @@ private slots:
     };
     QVariantList expectedAltitudes;
 
-    QSignalSpy telemetrySpy(&unit, SIGNAL(telemetryChanged()));
-    QSignalSpy altitudeTableSpy(&unit, SIGNAL(altitudeTableChanged()));
+    const QSignalSpy telemetrySpy(&unit, SIGNAL(telemetryChanged()));
+    const QSignalSpy altitudeTableSpy(&unit, SIGNAL(altitudeTableChanged()));
 
     unit.setAltitude(2000.0, now);
     expectedAltitudes.append(sample(now, 2000.0));
@@ -120,9 +122,7 @@ private slots:
   }
 
   // NOLINTNEXTLINE(readability-convert-member-functions-to-static)
-  void cleanupTestCase() {
-    qDebug("Called after myFirstTest and mySecondTest.");
-  }
+  void cleanupTestCase() {}
 };
 
 #include "aircraft_frontend_test.moc"

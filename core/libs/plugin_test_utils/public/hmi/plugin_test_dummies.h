@@ -5,6 +5,7 @@
 #include <QVector>
 
 #include <memory>
+#include <utility>
 #include <vector>
 
 #include <hmi/plugin_factory_interface.h>
@@ -15,8 +16,9 @@ namespace hmi {
 
 class DummyPluginFactory : public PluginFactory {
 public:
-  virtual ~DummyPluginFactory() = default;
+  ~DummyPluginFactory() override = default;
   std::shared_ptr<Plugin> createPlugin(QObject* instance) const override {
+    std::ignore = instance;
     return {};
   }
   [[nodiscard]] QString pluginType() const override {
@@ -33,6 +35,7 @@ public:
     return {};
   }
   [[nodiscard]] bool hasPlugin(const QString& pluginId) const override {
+    std::ignore = pluginId;
     return true;
   }
   [[nodiscard]] std::vector<std::shared_ptr<Plugin>> getPlugins() const override {
