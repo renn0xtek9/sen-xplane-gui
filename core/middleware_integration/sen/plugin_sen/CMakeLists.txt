@@ -8,7 +8,8 @@ target_include_directories(
 )
 target_link_libraries(
     plugin_sen
-    INTERFACE hmi::plugin_interface
+    INTERFACE Qt6::Core
+              hmi::plugin_interface
               sen::kernel
 )
 add_library(
