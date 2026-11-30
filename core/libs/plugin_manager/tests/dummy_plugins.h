@@ -1,5 +1,6 @@
 #pragma once
 #include <memory>
+#include <utility>
 
 #include <hmi/plugin_factory_interface.h>
 #include <hmi/plugin_instance_provider_interface.h>
@@ -33,6 +34,7 @@ class PluginFactoryNoViewNoBackend : public hmi::PluginFactory {
 public:
   ~PluginFactoryNoViewNoBackend() override = default;
   std::shared_ptr<hmi::Plugin> createPlugin(QObject* instance) const final {
+    std::ignore = instance;
     return std::make_shared<PluginNoViewNoBackend>();
   }
   [[nodiscard]] QString pluginType() const final {
@@ -42,7 +44,7 @@ public:
 
 class DummyInstanceProvider : public hmi::PluginInstanceProviderInterface {
 public:
-  virtual ~DummyInstanceProvider() = default;
+  ~DummyInstanceProvider() override = default;
   [[nodiscard]] QVector<QObject*> getPluginInstances() final {
     return {};
   }
@@ -51,8 +53,10 @@ public:
 class PluginWithSingleView : public QObject, public hmi::Plugin {
   Q_OBJECT
 public:
-  explicit PluginWithSingleView(QObject* parent = nullptr) {}
-  ~PluginWithSingleView() = default;
+  explicit PluginWithSingleView(QObject* parent = nullptr) {
+    std::ignore = parent;
+  }
+  ~PluginWithSingleView() override = default;
 
   [[nodiscard]] QString id() const final {
     return "PluginWithSingleView";
@@ -91,7 +95,7 @@ public:
 
 class PluginSingleViewInstanceProvider : public hmi::PluginInstanceProviderInterface {
 public:
-  virtual ~PluginSingleViewInstanceProvider() = default;
+  ~PluginSingleViewInstanceProvider() override = default;
   [[nodiscard]] QVector<QObject*> getPluginInstances() final {
     return {new PluginWithSingleView(nullptr)};
   }

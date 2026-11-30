@@ -14,12 +14,12 @@ class AircraftPlugin final : public QObject, public hmi::PluginSen {
 
 public:
   AircraftPlugin() = default;
-  virtual ~AircraftPlugin();
+  ~AircraftPlugin() override;
   [[nodiscard]] QString id() const override;
   [[nodiscard]] QString name() const override;
   [[nodiscard]] QString description() const override;
   [[nodiscard]] QList<hmi::PluginView> views() const override;
-  [[nodiscard]] QObject* instantiateView(const QString viewId, hmi::PluginManagerInterface& pluginManager) override;
+  [[nodiscard]] QObject* instantiateView(QString viewId, hmi::PluginManagerInterface& pluginManager) override;
   [[nodiscard]] std::shared_ptr<sen::kernel::Component> getSenComponent() override;
 
 private:

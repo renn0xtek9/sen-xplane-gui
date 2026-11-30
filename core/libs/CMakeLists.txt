@@ -1,2 +1,3 @@
 add_subdirectory(plugin_interface)
 add_subdirectory(plugin_manager)
+add_subdirectory(plugin_test_utils)

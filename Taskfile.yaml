@@ -35,14 +35,12 @@ tasks:
   clang-tidy:
     desc: Run clang-tidy against the release build
     cmds:
-      - run-clang-tidy -p {{.RELEASE_BUILD_DIR}} '^(?!.*(?:mocs_compilation\.cpp$|_qmltyperegistrations\.cpp$|/\.qt/rcc/|/\.rcc/))' -j 4
+      - run-clang-tidy -p {{.RELEASE_BUILD_DIR}} '^(?!.*(?:mocs_compilation\.cpp$|_qmltyperegistrations\.cpp$|/\.qt/rcc/|/\.rcc/))' -quiet -use-color -j 4
 
   code-coverage:
     desc: Build debug, run code-quality checks, and open the coverage report
     cmds:
       - cmake --preset debug
-      - cmake --build {{.DEBUG_BUILD_DIR}}
-      - cmake --build {{.DEBUG_BUILD_DIR}} --target code-coverage
       - cmd: ctest --test-dir {{.DEBUG_BUILD_DIR}} -R '^code-quality$' --output-on-failure
         ignore_error: true
       - cmd: echo "Coverage report {{.DEBUG_BUILD_DIR}}/coverage-report/index.html"
