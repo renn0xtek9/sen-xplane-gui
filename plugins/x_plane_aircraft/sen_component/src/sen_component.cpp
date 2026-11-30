@@ -16,10 +16,10 @@
 #include <stl/x_plane_aircraft_hmi/config.stl.h>
 #include <stl/x_plane_node/x_plane_node.stl.h>
 
-#include <x_plane_aircraft_hmi/aircraft_frontend.h>
+#include <x_plane_aircraft_hmi/aircraft_frontend_interface.h>
 #include <x_plane_aircraft_hmi/sen_component.h>
 
-void XplaneAircraftHmiSenComponent::addAircraftFrontend(AircraftFrontend* aircraftBackend) {
+void XplaneAircraftHmiSenComponent::addAircraftFrontend(AircraftFrontendInterface* aircraftBackend) {
   aircraft_backends_.push_back(aircraftBackend);
 }
 

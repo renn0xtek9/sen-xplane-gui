@@ -8,7 +8,7 @@
 #include <stl/x_plane_aircraft_hmi/config.stl.h>
 #include <stl/x_plane_node/x_plane_node.stl.h>
 
-#include <x_plane_aircraft_hmi/aircraft_frontend.h>
+#include <x_plane_aircraft_hmi/aircraft_frontend_interface.h>
 
 namespace sen::impl {
 class WorkQueue;
@@ -19,7 +19,7 @@ public:
   XplaneAircraftHmiSenComponent() = default;
   ~XplaneAircraftHmiSenComponent() override = default;
 
-  void addAircraftFrontend(AircraftFrontend* aircraftBackend);
+  void addAircraftFrontend(AircraftFrontendInterface* aircraftBackend);
   void increaseAltitude();
 
   sen::kernel::FuncResult load([[maybe_unused]] sen::kernel::LoadApi&& api) override;
@@ -32,7 +32,7 @@ public:
 
 private:
   x_plane_aircraft_hmi::Configuration config_;
-  std::vector<AircraftFrontend*> aircraft_backends_{nullptr};
+  std::vector<AircraftFrontendInterface*> aircraft_backends_;
   std::shared_ptr<sen::Subscription<x_plane_node::XPlaneNodeInterface>> x_plane_subscription_;
   std::vector<sen::ConnectionGuard> pose_callbacks_;
   std::vector<x_plane_node::XPlaneNodeInterface*> x_plane_nodes_;

@@ -10,9 +10,10 @@
 #include <hmi/plugin_manager_interface.h>
 
 #include <x_plane_aircraft_hmi/aircraft_frontend.h>
+#include <x_plane_aircraft_hmi/aircraft_frontend_interface.h>
 
 AircraftFrontend::AircraftFrontend(QObject* parent, hmi::PluginManagerInterface* pluginManager)
-    : QObject(parent), pluginManager_(pluginManager) {}
+    : AircraftFrontendInterface(parent), pluginManager_(pluginManager) {}
 
 double AircraftFrontend::altitude() const {
   return altitude_;

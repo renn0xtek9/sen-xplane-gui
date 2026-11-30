@@ -15,6 +15,7 @@
 #include <hmi/plugin_manager_interface.h>
 
 #include <x_plane_aircraft_hmi/aircraft_frontend.h>
+#include <x_plane_aircraft_hmi/aircraft_frontend_interface.h>
 #include <x_plane_aircraft_hmi/aircraftplugin.h>
 #include <x_plane_aircraft_hmi/sen_component.h>
 
@@ -53,7 +54,7 @@ QObject* AircraftPlugin::instantiateView(const QString viewId, hmi::PluginManage
   aircraft_frontend_ = new AircraftFrontend(parent, &pluginManager);
   m_sen_component->addAircraftFrontend(aircraft_frontend_);
   QObject::connect(
-      aircraft_frontend_, &AircraftFrontend::increaseAltitudeRequested, aircraft_frontend_,
+      aircraft_frontend_, &AircraftFrontendInterface::increaseAltitudeRequested, aircraft_frontend_,
       [senComponent = m_sen_component]() { senComponent->increaseAltitude(); }, Qt::QueuedConnection);
   return aircraft_frontend_;
 }
