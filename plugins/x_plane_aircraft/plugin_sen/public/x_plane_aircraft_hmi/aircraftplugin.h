@@ -4,7 +4,7 @@
 
 #include <hmi/plugin_sen.h>
 
-#include <x_plane_aircraft_hmi/aircraft_frontend.h>
+#include <x_plane_aircraft_hmi/aircraft_frontend_interface.h>
 #include <x_plane_aircraft_hmi/sen_component.h>
 
 class AircraftPlugin final : public QObject, public hmi::PluginSen {
@@ -25,6 +25,6 @@ public:
 private:
   void createSenComponentIfUnitialized();
 
-  AircraftFrontend* aircraft_frontend_{};
+  AircraftFrontendInterface* aircraft_frontend_{};
   std::shared_ptr<XplaneAircraftHmiSenComponent> m_sen_component;
 };

@@ -3,6 +3,7 @@ qt_add_library(
     STATIC
     aircraft_frontend.cpp
     public/x_plane_aircraft_hmi/aircraft_frontend.h
+    public/x_plane_aircraft_hmi/aircraft_frontend_interface.h
 )
 
 target_include_directories(

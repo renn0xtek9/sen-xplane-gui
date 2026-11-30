@@ -8,11 +8,13 @@
 #include <QVariantList>
 #include <QVector>
 
+#include <x_plane_aircraft_hmi/aircraft_frontend_interface.h>
+
 namespace hmi {
 class PluginManagerInterface;
 }
 
-class AircraftFrontend final : public QObject {
+class AircraftFrontend final : public AircraftFrontendInterface {
   Q_OBJECT
   Q_PROPERTY(double altitude READ altitude WRITE setAltitude NOTIFY telemetryChanged)
   Q_PROPERTY(double speed READ speed WRITE setSpeed NOTIFY telemetryChanged)
@@ -21,8 +23,8 @@ class AircraftFrontend final : public QObject {
 public:
   explicit AircraftFrontend(QObject* parent = nullptr, hmi::PluginManagerInterface* pluginManager = nullptr);
 
-  void setAltitude(const double&, QTime timeStamp = QTime::currentTime());
-  void setSpeed(const double&);
+  void setAltitude(const double&, QTime timeStamp = QTime::currentTime()) override;
+  void setSpeed(const double&) override;
 
   Q_INVOKABLE void increaseAltitude();
   Q_INVOKABLE void openGraphView();
@@ -35,7 +37,6 @@ public:
 signals:
   void telemetryChanged();
   void altitudeTableChanged();
-  void increaseAltitudeRequested();
 
 private:
   hmi::PluginManagerInterface* pluginManager_;
