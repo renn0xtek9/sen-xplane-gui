@@ -54,10 +54,6 @@ QObject* AircraftPlugin::instantiateView(const QString viewId, hmi::PluginManage
 
   auto* parent = dynamic_cast<QObject*>(&pluginManager);
   aircraft_frontend_ = dynamic_cast<AircraftFrontendInterface*>(frontend_factory_(parent, &pluginManager));
-  if (aircraft_frontend_ == nullptr) {
-    qCritical() << "Could not create aircraft frontend";
-    return nullptr;
-  }
   sen_component_->addAircraftFrontend(aircraft_frontend_);
   QObject::connect(
       aircraft_frontend_, &AircraftFrontendInterface::increaseAltitudeRequested, aircraft_frontend_,
@@ -75,10 +71,6 @@ void AircraftPlugin::createSenComponentIfUnitialized() {
     auto* senComponentPtr = sen_component_factory_();
     sen_component_ =
         std::shared_ptr<XplaneAircraftHmiSenComponent>(dynamic_cast<XplaneAircraftHmiSenComponent*>(senComponentPtr));
-    if (!sen_component_) {
-      qCritical() << "Could not create sen component";
-      return;
-    }
   } else {
     qInfo() << "Sen component already initialized for plugin: " << name();
   }

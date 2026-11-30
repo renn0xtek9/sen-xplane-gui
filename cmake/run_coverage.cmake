@@ -7,7 +7,8 @@ execute_process(
     COMMAND
         "${COVERAGE_GCOVR}" --root "${COVERAGE_SOURCE_DIR}" --object-directory
         "${COVERAGE_BUILD_DIR}" --gcov-executable "${COVERAGE_GCOV}" --exclude
-        "${COVERAGE_BUILD_DIR}/.*" --html-details --output "${COVERAGE_HTML}"
+        "${COVERAGE_BUILD_DIR}/.*" --gcov-ignore-errors=no_working_dir_found
+        --merge-mode-functions=merge-use-line-min --html-details --output "${COVERAGE_HTML}"
     RESULT_VARIABLE GCOVR_RESULT
 )
 

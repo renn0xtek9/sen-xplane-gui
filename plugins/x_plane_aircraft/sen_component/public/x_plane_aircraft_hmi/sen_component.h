@@ -14,13 +14,24 @@ namespace sen::impl {
 class WorkQueue;
 }
 
-class SEN_EXPORT XplaneAircraftHmiSenComponent : public sen::kernel::Component {
+class XplaneAircraftHmiSenComponentInterface {
+public:
+  virtual ~XplaneAircraftHmiSenComponentInterface() = default;
+  virtual void addAircraftFrontend(AircraftFrontendInterface* aircraftBackend) = 0;
+  virtual void increaseAltitude() = 0;
+
+private:
+  virtual void updateUIWithNewValues() = 0;
+};
+
+class SEN_EXPORT XplaneAircraftHmiSenComponent : private XplaneAircraftHmiSenComponentInterface,
+                                                 public sen::kernel::Component {
 public:
   XplaneAircraftHmiSenComponent() = default;
   ~XplaneAircraftHmiSenComponent() override = default;
 
-  void addAircraftFrontend(AircraftFrontendInterface* aircraftBackend);
-  void increaseAltitude();
+  void addAircraftFrontend(AircraftFrontendInterface* aircraftBackend) override;
+  void increaseAltitude() override;
 
   sen::kernel::FuncResult load([[maybe_unused]] sen::kernel::LoadApi&& api) override;
 
@@ -30,7 +41,7 @@ public:
 
   sen::kernel::FuncResult unload([[maybe_unused]] sen::kernel::UnloadApi&& /*api*/) override;
 
-private:
+protected:
   x_plane_aircraft_hmi::Configuration config_;
   std::vector<AircraftFrontendInterface*> aircraft_backends_;
   std::shared_ptr<sen::Subscription<x_plane_node::XPlaneNodeInterface>> x_plane_subscription_;
@@ -38,7 +49,7 @@ private:
   std::vector<x_plane_node::XPlaneNodeInterface*> x_plane_nodes_;
   sen::impl::WorkQueue* work_queue_{nullptr};
 
-  void updateUIWithNewValues();
+  void updateUIWithNewValues() override;
 
   double altitude_{1000.0};
   double speed_{200.0};

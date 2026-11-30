@@ -15,6 +15,7 @@ target_link_libraries(
             Qt::Test
             hmi::plugin_sen
             hmi::plugin_test_utils
+            x_plane_plugin_sen_component
             x_plane_plugin_ui
 )
 
