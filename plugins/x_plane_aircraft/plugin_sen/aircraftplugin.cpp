@@ -7,6 +7,7 @@
 #include <QtLogging>
 
 #include <algorithm>
+#include <functional>
 #include <memory>
 
 #include <sen/kernel/component.h>
@@ -50,24 +51,44 @@ QObject* AircraftPlugin::instantiateView(const QString viewId, hmi::PluginManage
     return nullptr;
   }
   createSenComponentIfUnitialized();
+
   auto* parent = dynamic_cast<QObject*>(&pluginManager);
-  aircraft_frontend_ = new AircraftFrontend(parent, &pluginManager);
-  m_sen_component->addAircraftFrontend(aircraft_frontend_);
+  aircraft_frontend_ = dynamic_cast<AircraftFrontendInterface*>(frontend_factory_(parent, &pluginManager));
+  if (aircraft_frontend_ == nullptr) {
+    qCritical() << "Could not create aircraft frontend";
+    return nullptr;
+  }
+  sen_component_->addAircraftFrontend(aircraft_frontend_);
   QObject::connect(
       aircraft_frontend_, &AircraftFrontendInterface::increaseAltitudeRequested, aircraft_frontend_,
-      [senComponent = m_sen_component]() { senComponent->increaseAltitude(); }, Qt::QueuedConnection);
+      [senComponent = sen_component_]() { senComponent->increaseAltitude(); }, Qt::QueuedConnection);
   return aircraft_frontend_;
 }
 
 std::shared_ptr<sen::kernel::Component> AircraftPlugin::getSenComponent() {
   createSenComponentIfUnitialized();
-  return m_sen_component;
+  return sen_component_;
 }
 
 void AircraftPlugin::createSenComponentIfUnitialized() {
-  if (m_sen_component == nullptr) {
-    m_sen_component = std::make_shared<XplaneAircraftHmiSenComponent>();
+  if (sen_component_ == nullptr) {
+    auto* senComponentPtr = sen_component_factory_();
+    sen_component_ =
+        std::shared_ptr<XplaneAircraftHmiSenComponent>(dynamic_cast<XplaneAircraftHmiSenComponent*>(senComponentPtr));
+    if (!sen_component_) {
+      qCritical() << "Could not create sen component";
+      return;
+    }
   } else {
     qInfo() << "Sen component already initialized for plugin: " << name();
   }
+}
+
+void AircraftPlugin::setFrontendFactory(
+    std::function<QObject*(QObject*, hmi::PluginManagerInterface*)> frontendFactory) {
+  frontend_factory_ = frontendFactory;
+}
+
+void AircraftPlugin::setSenComponentFactory(std::function<sen::kernel::Component*(void)> senComponentFactory) {
+  sen_component_factory_ = senComponentFactory;
 }
