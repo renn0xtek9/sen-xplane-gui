@@ -22,7 +22,7 @@ public:
           },
       std::function<sen::kernel::Component*(void)> senComponentFactory =
           []() { return new XplaneAircraftHmiSenComponent; })
-      : frontend_factory_{frontendFactory}, sen_component_factory_{senComponentFactory} {}
+      : frontend_factory_{std::move(frontendFactory)}, sen_component_factory_{std::move(senComponentFactory)} {}
   ~AircraftPlugin() override;
   [[nodiscard]] QString id() const override;
   [[nodiscard]] QString name() const override;
