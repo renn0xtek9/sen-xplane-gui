@@ -35,6 +35,8 @@ qt_standard_project_setup(
     6.10
 )
 
+set(QT_QML_GENERATE_QMLLS_INI ON)
+
 include(cmake/code_coverage.cmake)
 
 add_subdirectory(core)

@@ -35,7 +35,7 @@ tasks:
   clang-tidy:
     desc: Run clang-tidy against the release build
     cmds:
-      - run-clang-tidy -p {{.RELEASE_BUILD_DIR}} '^(?!.*(?:mocs_compilation\.cpp$|_qmltyperegistrations\.cpp$|/\.qt/rcc/|/\.rcc/))' -quiet -use-color -j 4
+      - run-clang-tidy -p {{.RELEASE_BUILD_DIR}} -source-filter '^(?!{{.ROOT_DIR}}/{{.RELEASE_BUILD_DIR}}/)' -quiet -use-color -j 4
 
   code-coverage:
     desc: Build debug, run tests, and generate the coverage report

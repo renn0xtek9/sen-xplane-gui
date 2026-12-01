@@ -15,6 +15,7 @@ target_link_libraries(
             hmi::plugin_sen
             x_plane_plugin_sen_component
             x_plane_plugin_ui
+            x_plane_plugin_uiplugin
 )
 
 set_target_properties(

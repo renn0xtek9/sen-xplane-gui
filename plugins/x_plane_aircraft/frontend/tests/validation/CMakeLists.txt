@@ -18,6 +18,7 @@ target_link_libraries(
     x_plane_plugin_ui_validation
     PRIVATE Qt6::Quick
             x_plane_plugin_ui
+            x_plane_plugin_uiplugin
 )
 
 if(BUILD_TESTING)
