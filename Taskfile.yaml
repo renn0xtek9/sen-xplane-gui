@@ -11,6 +11,12 @@ tasks:
     cmds:
       - pre-commit run --all-files
 
+  update-diagram:
+    desc: Render the architecture class diagram as SVG
+    dir: docs/Architecture
+    cmds:
+      - plantuml -tsvg -o . architecture-class-diagram.puml
+
   build-third-party:
     desc: Build the bundled X-Plane node
     dir: third_party/x_plane_node

@@ -1,0 +1,36 @@
+{
+  "name": "DevContainer for Ubuntu",
+  "build": {
+    "dockerfile": "../Dockerfile",
+    "context": "..",
+    "options": ["--network=host"],
+    "args": {
+      "HTTP_PROXY": "${localEnv:HTTP_PROXY}",
+      "HTTPS_PROXY": "${localEnv:HTTPS_PROXY}",
+      "http_proxy": "${localEnv:http_proxy}",
+      "https_proxy": "${localEnv:https_proxy}",
+      "NO_PROXY": "${localEnv:NO_PROXY}",
+      "no_proxy": "${localEnv:no_proxy}"
+    }
+  },
+  "runArgs": ["--network=host"],
+  "mounts": [
+    "type=bind,source=/home/${localEnv:USER}/.ssh,target=/home/ubuntu/.ssh,readonly",
+    "source=/tmp/.X11-unix,target=/tmp/.X11-unix,type=bind"
+  ],
+  "containerEnv": {
+    "DISPLAY": "${localEnv:DISPLAY}"
+  },
+  "remoteEnv": {
+    "GH_TOKEN": "${localEnv:GH_TOKEN}"
+  },
+  "remoteUser": "ubuntu",
+  "updateRemoteUserUID": true,
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "qt-qml.qmlls.customExePath": "/usr/lib/qt6/bin/qmlls"
+      }
+    }
+  }
+}
