@@ -1,7 +1,7 @@
 {
-  "name": "sen-xplane-gui",
+  "name": "DevContainer for WSL",
   "build": {
-    "dockerfile": "Dockerfile",
+    "dockerfile": "../Dockerfile",
     "context": "..",
     "options": ["--network=host"]
   },
