@@ -7,6 +7,8 @@
 #include <QTimer>
 #include <QVariantList>
 #include <QVector>
+#include <QtCore/qtmetamacros.h>
+#include <QtQml/qqmlregistration.h>
 
 #include <x_plane_aircraft_hmi/aircraft_frontend_interface.h>
 
@@ -14,8 +16,9 @@ namespace hmi {
 class PluginManagerInterface;
 }
 
-class AircraftFrontend final : public AircraftFrontendInterface {
+class AircraftFrontend : public AircraftFrontendInterface {
   Q_OBJECT
+  QML_ELEMENT
   Q_PROPERTY(double altitude READ altitude WRITE setAltitude NOTIFY telemetryChanged)
   Q_PROPERTY(double speed READ speed WRITE setSpeed NOTIFY telemetryChanged)
   Q_PROPERTY(QVariantList altitudeHistory READ altitudes NOTIFY altitudeTableChanged)

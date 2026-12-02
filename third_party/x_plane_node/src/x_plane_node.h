@@ -11,7 +11,6 @@ class SEN_EXPORT XPlaneNodeImpl : public XPlaneNodeBase {
 public:
   SEN_NOCOPY_NOMOVE(XPlaneNodeImpl)
 
-public:
   XPlaneNodeImpl(const std::string& name, const sen::VarMap& args);
   ~XPlaneNodeImpl() override = default;
 

@@ -6,15 +6,17 @@
 #include <QtCore/qtmetamacros.h>
 #include <QtTest/qtestcase.h>
 
+#include <memory>
+
 #include <hmi/plugin_sen.h>
 #include <hmi/plugin_test_dummies.h>
 
-#include <x_plane_aircraft_hmi/aircraft_frontend.h>
+#include "dummy.h"
 
 class AircraftPluginTest : public QObject {
   Q_OBJECT
 
-private:
+protected:
   QPluginLoader loader_;
   hmi::PluginSen* unit_{nullptr};
   hmi::DummyPluginManager manager_;
@@ -63,18 +65,46 @@ private slots:
   }
 
   // NOLINTNEXTLINE(readability-convert-member-functions-to-static,readability-function-size)
-  void instantiateViewTest() {
+  void instantiateViewTestInvalidView() {
     auto* invalidView = unit_->instantiateView("non existing view", manager_);
     QCOMPARE(invalidView, nullptr);
+  }
+
+  // NOLINTNEXTLINE(readability-convert-member-functions-to-static,readability-function-size)
+  void aircraftViewInstantiateViewTest() {
+    auto* object = unit_->instantiateView("aircraft", manager_);
+    auto senComponent = unit_->getSenComponent();
+    QVERIFY(object != nullptr);
+    QVERIFY(senComponent != nullptr);
+  }
+
+  // NOLINTNEXTLINE(readability-convert-member-functions-to-static,readability-function-size,readability-function-cognitive-complexity)
+  void aircraftViewConnectionAreCorrectTest() {
+    // When a unit is set with custom frontend and sen component factory
+    unit_->setFrontendFactory(aircraftFrontendDummyFactory);
+    unit_->setSenComponentFactory(senComponentFactory);
 
     auto* object = unit_->instantiateView("aircraft", manager_);
     QVERIFY(object != nullptr);
+    auto* dummyFrontend = dynamic_cast<AircraftFrontendDummy*>(object);
+    QVERIFY(dummyFrontend != nullptr);
 
     auto senComponent = unit_->getSenComponent();
     QVERIFY(senComponent != nullptr);
 
-    auto* frontend = dynamic_cast<AircraftFrontend*>(object);
-    QVERIFY(frontend != nullptr);
+    auto stubComponent = std::dynamic_pointer_cast<XplaneAircraftHmiSenComponentStub>(senComponent);
+
+    QCOMPARE(stubComponent->aircraftFrontends().size(), 1U);
+
+    QCOMPARE(stubComponent->increaseAltitudeCallCounter, 0);
+
+    dummyFrontend->increaseAltitudeRequested();
+    QTRY_COMPARE(stubComponent->increaseAltitudeCallCounter, 1);
+
+    stubComponent->setFakeDate(1234, 456);
+    stubComponent->triggerUpdateUI();
+    QTRY_COMPARE(dummyFrontend->altitude_, 1234);
+    QTRY_COMPARE(dummyFrontend->speed_, 456);
   }
 };
 

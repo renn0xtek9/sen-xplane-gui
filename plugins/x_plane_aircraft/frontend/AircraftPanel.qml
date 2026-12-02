@@ -1,11 +1,12 @@
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
+import XPlaneAircraft 1.0
 
 Rectangle {
     id: aircraftPanel
 
-    property var control
+    property AircraftFrontend control
 
     anchors.fill: parent
     radius: 6
@@ -58,7 +59,7 @@ Rectangle {
                 }
 
                 Label {
-                    text: control ? control.altitude.toFixed(1) + " m" : "--"
+                    text: aircraftPanel.control ? aircraftPanel.control.altitude.toFixed(1) + " m" : "--"
                     color: "#75d3ad"
                     font.family: "monospace"
                     font.pixelSize: 24
@@ -75,7 +76,7 @@ Rectangle {
                 }
 
                 Label {
-                    text: control ? control.speed.toFixed(1) + " km/h" : "--"
+                    text: aircraftPanel.control ? aircraftPanel.control.speed.toFixed(1) + " km/h" : "--"
                     color: "#75d3ad"
                     font.family: "monospace"
                     font.pixelSize: 24
