@@ -1,0 +1,2 @@
+add_subdirectory(sen_component)
+add_subdirectory(plugin_sen)

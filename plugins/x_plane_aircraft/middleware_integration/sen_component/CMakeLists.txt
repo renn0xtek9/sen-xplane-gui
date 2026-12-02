@@ -26,3 +26,7 @@ add_sen_package(
 target_include_directories(
     x_plane_plugin_sen_component_gen PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/public
 )
+
+if(BUILD_TESTING)
+    add_subdirectory(tests)
+endif()
