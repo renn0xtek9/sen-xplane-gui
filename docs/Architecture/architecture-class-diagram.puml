@@ -1,0 +1,144 @@
+@startuml
+title HMI Plugin and SEN Integration Architecture
+
+left to right direction
+skinparam backgroundColor #FFFFFF
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam linetype ortho
+skinparam nodesep 55
+skinparam ranksep 70
+skinparam dpi 160
+skinparam defaultFontSize 18
+skinparam class {
+  BackgroundColor<<contract>> #DDF2DF
+  BorderColor<<contract>> #39804A
+  BackgroundColor<<implementation>> #DDEBFA
+  BorderColor<<implementation>> #3C6EAA
+  BackgroundColor<<middleware>> #F7DADA
+  BorderColor<<middleware>> #A94442
+  BackgroundColor<<plugin>> #FCE5CD
+  BorderColor<<plugin>> #C77722
+  BackgroundColor<<data>> #EEEEEE
+  BorderColor<<data>> #777777
+  BackgroundColor<<external>> #EEEEEE
+  BorderColor<<external>> #777777
+}
+
+package "Core plugin contracts" {
+  interface PluginFactory <<contract>> {
+    +createPlugin(instance) : Plugin
+    +pluginType() : QString
+  }
+
+  interface PluginInstanceProviderInterface <<contract>> {
+    +getPluginInstances() : QVector<QObject*>
+  }
+
+  interface Plugin <<contract>> {
+    +id() : QString
+    +name() : QString
+    +description() : QString
+    +views() : QList<PluginView>
+    +instantiateView(viewId, manager) : QObject*
+  }
+
+  class PluginView <<data>> {
+    id : QString
+    title : QString
+    source : QUrl
+  }
+
+  interface PluginManagerInterface <<contract>> {
+    +availableViews()
+    +getPlugins()
+    +addFactory(factory)
+    +instantiateView(pluginId, viewId)
+  }
+}
+
+package "Plugin manager implementations" {
+  class PluginManager <<implementation>>
+  class PluginInstanceProvider <<implementation>>
+}
+
+package "SEN middleware integration" {
+  abstract class PluginSen <<middleware>> {
+    +getSenComponent() : sen::kernel::Component
+    +setFrontendFactory(factory)
+  }
+  class PluginSenFactory <<middleware>>
+  class SenBridgeController <<middleware>> {
+    +connectToSen()
+    +addPlugins(plugins)
+    +stop()
+  }
+  class HmiSenComponent <<middleware>>
+  class HmiHandleImpl <<middleware>>
+}
+
+package "X-Plane aircraft plugin" {
+  interface AircraftFrontendInterface <<contract>> {
+    +setAltitude(altitude, timestamp)
+    +setSpeed(speed)
+    +increaseAltitudeRequested()
+  }
+  class AircraftFrontend <<plugin>>
+  class XplaneAircraftHmiSenComponent <<plugin>> {
+    +addAircraftFrontend(frontend)
+    +increaseAltitude()
+  }
+  class AircraftPlugin <<plugin>> {
+    +views()
+    +instantiateView(viewId, manager)
+    +getSenComponent()
+  }
+}
+
+package "External framework types" {
+  class QObject <<external>>
+  class "sen::kernel::Component" as SenComponent <<external>>
+  class "hmi::HmiHandleBase" as HmiHandleBase <<external>>
+}
+
+PluginManagerInterface <|.. PluginManager
+PluginInstanceProviderInterface <|.. PluginInstanceProvider
+Plugin <|-- PluginSen
+PluginFactory <|-- PluginSenFactory
+PluginSen <|-- AircraftPlugin
+AircraftFrontendInterface <|-- AircraftFrontend
+
+QObject <|-- PluginManager
+QObject <|-- AircraftFrontendInterface
+QObject <|-- AircraftPlugin
+SenComponent <|-- HmiSenComponent
+SenComponent <|-- XplaneAircraftHmiSenComponent
+HmiHandleBase <|-- HmiHandleImpl
+
+PluginManager *-- PluginInstanceProviderInterface : queries
+PluginManager o-- PluginFactory : tries
+PluginManager o-- Plugin : manages
+PluginInstanceProvider --> QObject : discovers
+PluginFactory ..> Plugin : creates
+Plugin ..> PluginView : describes views
+Plugin ..> PluginManagerInterface : requests view creation
+
+SenBridgeController o-- PluginSen : loads
+SenBridgeController ..> HmiSenComponent : registers with SEN
+PluginSen ..> SenComponent : provides
+HmiSenComponent ..> HmiHandleImpl : registers handle
+
+AircraftPlugin *-- XplaneAircraftHmiSenComponent : creates lazily
+AircraftPlugin --> AircraftFrontendInterface : creates and retains
+XplaneAircraftHmiSenComponent --> AircraftFrontendInterface : updates
+AircraftFrontend ..> PluginManagerInterface : opens views through
+
+legend right
+  |= Color |= Meaning |
+  |<#DDF2DF> Green | Virtual interfaces / contracts |
+  |<#DDEBFA> Blue | Core implementations |
+  |<#F7DADA> Red | SEN middleware integration |
+  |<#FCE5CD> Orange | X-Plane plugin classes |
+  |<#EEEEEE> Gray | External framework or data types |
+endlegend
+@enduml

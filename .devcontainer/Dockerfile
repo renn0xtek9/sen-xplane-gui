@@ -17,6 +17,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     g++ \
     wget \
     gdb \
+    graphviz \
     git \
     libgmock-dev \
     libgtest-dev \
@@ -30,6 +31,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     python3-full \
     python3-pip \
     python3-venv \
+    plantuml \
     qml6-module-qtquick \
     qml6-module-qtquick-controls \
     qml6-module-qtquick-layouts \
