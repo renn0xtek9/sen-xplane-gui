@@ -54,4 +54,5 @@ set_target_properties(
                "${PROJECT_BINARY_DIR}/plugins"
 )
 
+# Always enter the tests dir (validation must always be built.)
 add_subdirectory(tests)

@@ -78,7 +78,7 @@ load:
     bridge.component.info.name = "hmi_sen_component";
     bridge.config.group = 4U;
 
-    for (auto& plugin : m_plugins) {
+    for (auto& plugin : plugins_) {
       sen::kernel::KernelConfig::ComponentToLoad componentToLoad;
       componentToLoad.component.instance = plugin->getSenComponent().get();
       componentToLoad.component.info.name = plugin->name().toStdString();
@@ -114,7 +114,7 @@ void SenBridgeController::addPlugins(const std::vector<std::shared_ptr<Plugin>>&
     const std::shared_ptr<PluginSen> hmiSenPlugin = std::dynamic_pointer_cast<PluginSen>(plugin);
     if (hmiSenPlugin) {
       qInfo() << "Adding plugin: " << hmiSenPlugin->name();
-      m_plugins.push_back(hmiSenPlugin);
+      plugins_.push_back(hmiSenPlugin);
     }
   }
 }
