@@ -18,8 +18,8 @@ TEST(PluginManager, InitializedWithNonExistingPath) {
   const hmi::PluginManager unit(std::make_unique<DummyInstanceProvider>(), factories, nullptr);
 }
 
-TEST(PluginManager, PluginNoViewNoBackend) {
-  auto factory = std::make_shared<PluginFactoryNoViewNoBackend>();
+TEST(PluginManager, PluginNoViewNoFrontend) {
+  auto factory = std::make_shared<PluginFactoryNoViewNoFrontend>();
 
   std::vector<std::shared_ptr<hmi::PluginFactory>> factories{factory};
 
@@ -27,7 +27,7 @@ TEST(PluginManager, PluginNoViewNoBackend) {
   EXPECT_EQ(unit.getPlugins().size(), 0U);
   EXPECT_EQ(unit.availableViews().size(), 0U);
   EXPECT_EQ(unit.instantiatedViews().size(), 0U);
-  EXPECT_FALSE(unit.hasPlugin("PluginNoViewNoBackend"));
+  EXPECT_FALSE(unit.hasPlugin("PluginNoViewNoFrontend"));
 }
 
 TEST(PluginManager, PluginWithSingleView) {

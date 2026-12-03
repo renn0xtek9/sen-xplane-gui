@@ -17,7 +17,7 @@ class WorkQueue;
 class XplaneAircraftHmiSenComponentInterface {
 public:
   virtual ~XplaneAircraftHmiSenComponentInterface() = default;
-  virtual void addAircraftFrontend(AircraftFrontendInterface* aircraftBackend) = 0;
+  virtual void addAircraftFrontend(AircraftFrontendInterface* aircraftFrontend) = 0;
   virtual void increaseAltitude() = 0;
 
 private:
@@ -30,7 +30,7 @@ public:
   XplaneAircraftHmiSenComponent() = default;
   ~XplaneAircraftHmiSenComponent() override = default;
 
-  void addAircraftFrontend(AircraftFrontendInterface* aircraftBackend) override;
+  void addAircraftFrontend(AircraftFrontendInterface* aircraftFrontend) override;
   void increaseAltitude() override;
 
   sen::kernel::FuncResult load([[maybe_unused]] sen::kernel::LoadApi&& api) override;
@@ -43,7 +43,7 @@ public:
 
 protected:
   x_plane_aircraft_hmi::Configuration config_;
-  std::vector<AircraftFrontendInterface*> aircraft_backends_;
+  std::vector<AircraftFrontendInterface*> aircraft_frontends_;
   std::shared_ptr<sen::Subscription<x_plane_node::XPlaneNodeInterface>> x_plane_subscription_;
   std::vector<sen::ConnectionGuard> pose_callbacks_;
   std::vector<x_plane_node::XPlaneNodeInterface*> x_plane_nodes_;
