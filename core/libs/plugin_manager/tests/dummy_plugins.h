@@ -9,16 +9,16 @@
 
 #include "dummy_frontend.h"
 
-class PluginNoViewNoBackend : public hmi::Plugin {
+class PluginNoViewNoFrontend : public hmi::Plugin {
 public:
   [[nodiscard]] QString id() const final {
-    return "PluginNoViewNoBackend";
+    return "PluginNoViewNoFrontend";
   }
   [[nodiscard]] QString name() const final {
-    return "PluginNoViewNoBackend";
+    return "PluginNoViewNoFrontend";
   }
   [[nodiscard]] QString description() const final {
-    return "A Plugin with no view and no backend";
+    return "A Plugin with no view and no frontend";
   }
   [[nodiscard]] QList<hmi::PluginView> views() const final {
     return {};
@@ -30,15 +30,15 @@ public:
   }
 };
 
-class PluginFactoryNoViewNoBackend : public hmi::PluginFactory {
+class PluginFactoryNoViewNoFrontend : public hmi::PluginFactory {
 public:
-  ~PluginFactoryNoViewNoBackend() override = default;
+  ~PluginFactoryNoViewNoFrontend() override = default;
   std::shared_ptr<hmi::Plugin> createPlugin(QObject* instance) const final {
     std::ignore = instance;
-    return std::make_shared<PluginNoViewNoBackend>();
+    return std::make_shared<PluginNoViewNoFrontend>();
   }
   [[nodiscard]] QString pluginType() const final {
-    return {"PluginNoViewNoBackend"};
+    return {"PluginNoViewNoFrontend"};
   }
 };
 
@@ -65,7 +65,7 @@ public:
     return "PluginWithSingleView";
   }
   [[nodiscard]] QString description() const final {
-    return "A Plugin with no view and no backend";
+    return "A Plugin with no view and no frontend";
   }
   [[nodiscard]] QList<hmi::PluginView> views() const final {
     hmi::PluginView myview;

@@ -42,7 +42,7 @@ public:
   }
 
   std::vector<AircraftFrontendInterface*> aircraftFrontends() {
-    return aircraft_backends_;
+    return aircraft_frontends_;
   }
 
   int increaseAltitudeCallCounter{};

@@ -19,8 +19,8 @@
 #include <x_plane_aircraft_hmi/aircraft_frontend_interface.h>
 #include <x_plane_aircraft_hmi/sen_component.h>
 
-void XplaneAircraftHmiSenComponent::addAircraftFrontend(AircraftFrontendInterface* aircraftBackend) {
-  aircraft_backends_.push_back(aircraftBackend);
+void XplaneAircraftHmiSenComponent::addAircraftFrontend(AircraftFrontendInterface* aircraftFrontend) {
+  aircraft_frontends_.push_back(aircraftFrontend);
 }
 
 // NOLINTNEXTLINE(cppcoreguidelines-rvalue-reference-param-not-moved): Required non-movable Sen lifecycle API.
@@ -83,10 +83,10 @@ sen::kernel::FuncResult XplaneAircraftHmiSenComponent::unload([[maybe_unused]] s
 }
 
 void XplaneAircraftHmiSenComponent::updateUIWithNewValues() {
-  for (auto* backend : aircraft_backends_) {
+  for (auto* frontend : aircraft_frontends_) {
     QMetaObject::invokeMethod(
-        backend,
-        [frontend = backend, this]() {
+        frontend,
+        [frontend = frontend, this]() {
           frontend->setAltitude(altitude_, QTime::currentTime());
           frontend->setSpeed(speed_);
         },
