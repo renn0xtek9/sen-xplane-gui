@@ -94,4 +94,6 @@ void XplaneAircraftHmiSenComponent::updateUIWithNewValues() {
   }
 }
 
+// GCOVR_EXCL_START
 SEN_COMPONENT(XplaneAircraftHmiSenComponent)
+// GCOVR_EXCL_STOP

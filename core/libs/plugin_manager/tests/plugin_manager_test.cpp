@@ -23,7 +23,7 @@ TEST(PluginManager, PluginNoViewNoFrontend) {
 
   std::vector<std::shared_ptr<hmi::PluginFactory>> factories{factory};
 
-  const hmi::PluginManager unit(std::make_unique<DummyInstanceProvider>(), factories, nullptr);
+  hmi::PluginManager unit(std::make_unique<DummyInstanceProvider>(), factories, nullptr);
   EXPECT_EQ(unit.getPlugins().size(), 0U);
   EXPECT_EQ(unit.availableViews().size(), 0U);
   EXPECT_EQ(unit.instantiatedViews().size(), 0U);
@@ -52,13 +52,24 @@ TEST(PluginManager, PluginWithSingleView) {
   EXPECT_EQ(unit.instantiatedViews().size(), 1);
 }
 
-// Add instantiate view to pluginmanager and write a test case for it.
+TEST(PluginManager, PluginThatReturns) {
+  auto factory = std::make_shared<PluginFactoryCreatingNullptr>();
 
-// Test a plugin that returns a single view
-//  - the instantiate view can be called
-//  - it shall create the backend
+  std::vector<std::shared_ptr<hmi::PluginFactory>> factories{factory};
 
-// Test a plugin that returns a single view
-//  - several view can be instantiated
-//  - they have differente life
-//  - the create backend is call several times (it is up to the plugin to do something about that)
+  hmi::PluginManager unit(std::make_unique<PluginSingleViewInstanceProvider>(), factories, nullptr);
+  unit.addFactory(factory);
+
+  EXPECT_EQ(unit.getPlugins().size(), 0U);
+}
+
+TEST(PluginManager, PluginFactorySingleViewInstantiatingNullptr) {
+  auto factory = std::make_shared<PluginFactorySingleViewInstantiatingNullptr>();
+
+  std::vector<std::shared_ptr<hmi::PluginFactory>> factories{factory};
+
+  hmi::PluginManager unit(std::make_unique<PluginWithSingleViewInstantiatingNullptrInstanceProvider>(), factories,
+                          nullptr);
+  unit.addFactory(factory);
+  EXPECT_NO_THROW(unit.instantiateView("PluginWithSingleViewInstantiatingNullptr", "Some view"));
+}

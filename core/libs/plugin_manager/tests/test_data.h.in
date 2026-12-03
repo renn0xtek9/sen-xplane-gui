@@ -1,0 +1,5 @@
+#pragma once
+#include <string>
+namespace unit_test{
+    static const std::string gBinaryDir{"@CMAKE_CURRENT_BINARY_DIR@"};
+}

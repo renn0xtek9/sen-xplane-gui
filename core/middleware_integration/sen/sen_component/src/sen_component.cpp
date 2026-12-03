@@ -38,4 +38,6 @@ sen::kernel::FuncResult HmiSenComponent::unload([[maybe_unused]] sen::kernel::Un
   return done();
 }
 
+// GCOVR_EXCL_START
 SEN_COMPONENT(HmiSenComponent)
+// GCOVR_EXCL_STOP

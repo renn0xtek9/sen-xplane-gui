@@ -100,3 +100,63 @@ public:
     return {new PluginWithSingleView(nullptr)};
   }
 };
+
+class PluginFactoryCreatingNullptr : public hmi::PluginFactory {
+public:
+  ~PluginFactoryCreatingNullptr() override = default;
+  std::shared_ptr<hmi::Plugin> createPlugin(QObject* instance) const final {
+    return std::shared_ptr<PluginWithSingleView>(nullptr);
+  }
+  [[nodiscard]] QString pluginType() const final {
+    return {"PluginFactoryCreatingNullptr"};
+  }
+};
+
+class PluginWithSingleViewInstantiatingNullptr : public QObject, public hmi::Plugin {
+  Q_OBJECT
+public:
+  explicit PluginWithSingleViewInstantiatingNullptr(QObject* parent = nullptr) {
+    std::ignore = parent;
+  }
+  ~PluginWithSingleViewInstantiatingNullptr() override = default;
+
+  [[nodiscard]] QString id() const final {
+    return "PluginWithSingleViewInstantiatingNullptr";
+  }
+  [[nodiscard]] QString name() const final {
+    return "PluginWithSingleViewInstantiatingNullptr";
+  }
+  [[nodiscard]] QString description() const final {
+    return "A Plugin declaring view and frontend but instantiating nullptr";
+  }
+  [[nodiscard]] QList<hmi::PluginView> views() const final {
+    hmi::PluginView myview;
+    myview.id = "Some view";
+    myview.title = "Some view title";
+    myview.source = QUrl("/some/source");
+    return {myview};
+  }
+  QObject* instantiateView(const QString viewId, hmi::PluginManagerInterface& pluginManager) final {
+    return nullptr;
+  }
+};
+
+class PluginFactorySingleViewInstantiatingNullptr : public hmi::PluginFactory {
+public:
+  ~PluginFactorySingleViewInstantiatingNullptr() override = default;
+  std::shared_ptr<hmi::Plugin> createPlugin(QObject* instance) const final {
+    // auto* plugin = qobject_cast<PluginWithSingleViewInstantiatingNullptr*>(instance);
+    return std::shared_ptr<PluginWithSingleViewInstantiatingNullptr>(nullptr);
+  }
+  [[nodiscard]] QString pluginType() const final {
+    return {"PluginFactorySingleViewInstantiatingNullptr"};
+  }
+};
+
+class PluginWithSingleViewInstantiatingNullptrInstanceProvider : public hmi::PluginInstanceProviderInterface {
+public:
+  ~PluginWithSingleViewInstantiatingNullptrInstanceProvider() override = default;
+  [[nodiscard]] QVector<QObject*> getPluginInstances() final {
+    return {new PluginWithSingleViewInstantiatingNullptr(nullptr)};
+  }
+};
